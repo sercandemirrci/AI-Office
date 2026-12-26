@@ -3,8 +3,12 @@ import { spawn } from "node:child_process";
 import { access, readdir } from "node:fs/promises";
 import { isAbsolute, join } from "node:path";
 import { createInterface } from "node:readline";
+import { fileURLToPath } from "node:url";
 import type { Provider } from "./policy.ts";
 import { runClient } from "./process.ts";
+
+// Kurulum betiğinin, bilgisayarda istemci yoksa resmî paketleri koyduğu klasör.
+export const clientsFolder = fileURLToPath(new URL("../../../.araclar/istemciler", import.meta.url));
 
 // npm paketleri platforma özgü imzalı dosyayı kendi alt klasöründe taşır.
 const sources = {
@@ -15,6 +19,7 @@ const sources = {
       ["@anthropic-ai", "claude-code", "node_modules", "@anthropic-ai", "claude-code-win32-x64", "claude.exe"],
       ["@anthropic-ai", "claude-code", "bin", "claude.exe"],
     ],
+    bundled: ["@anthropic-ai", "claude-code-win32-x64", "claude.exe"],
     program: "claude.exe",
     signer: "Anthropic, PBC",
   },
@@ -22,14 +27,15 @@ const sources = {
     folder: /^openai\.chatgpt-(\d+(?:\.\d+)+)-win32-x64$/,
     file: ["bin", "windows-x86_64", "codex.exe"],
     npm: [["@openai", "codex", "node_modules", "@openai", "codex-win32-x64", "vendor", "x86_64-pc-windows-msvc", "bin", "codex.exe"]],
+    bundled: ["@openai", "codex-win32-x64", "vendor", "x86_64-pc-windows-msvc", "bin", "codex.exe"],
     program: "codex.exe",
     signer: "OpenAI OpCo, LLC",
   },
 };
 
-// Önce editör eklentilerine, sonra resmî kurulumun ve npm'in klasörlerine, en son PATH'e bakar.
+// Önce editör eklentilerine, sonra resmî kurulumun ve npm'in klasörlerine, PATH'e ve en son AI Office'in kendi klasörüne bakar.
 // Bulunan dosya imzası doğrulanmadan çalıştırılmaz. Kurulu istemci yoksa null döner.
-export async function findClient(provider: Provider, env: NodeJS.ProcessEnv): Promise<string | null> {
+export async function findClient(provider: Provider, env: NodeJS.ProcessEnv, bundledRoot = clientsFolder): Promise<string | null> {
   const source = sources[provider];
   const home = env.USERPROFILE;
   const files: string[] = [];
@@ -44,6 +50,7 @@ export async function findClient(provider: Provider, env: NodeJS.ProcessEnv): Pr
   if (home) files.push(join(home, ".local", "bin", source.program));
   if (env.APPDATA) files.push(...source.npm.map((path) => join(env.APPDATA!, "npm", "node_modules", ...path)));
   files.push(...(env.PATH ?? env.Path ?? "").split(";").filter((folder) => isAbsolute(folder)).map((folder) => join(folder, source.program)));
+  files.push(join(bundledRoot, "node_modules", ...source.bundled));
   for (const file of files) {
     if (await access(file).then(() => true, () => false)) return file;
   }

@@ -32,8 +32,11 @@ async function computer(context) {
 }
 
 test("Resmî istemci editör eklentisinde, resmî kurulumda, npm klasöründe ve PATH'te bulunur", async (context) => {
-  const { put, env } = await computer(context);
-  for (const provider of ["claude", "codex"]) assert.equal(await findClient(provider, env), null);
+  const { home, put, env } = await computer(context);
+  const empty = join(home, "yok");
+  for (const provider of ["claude", "codex"]) assert.equal(await findClient(provider, env, empty), null);
+  const bundled = put("istemciler", "node_modules", "@openai", "codex-win32-x64", "vendor", "x86_64-pc-windows-msvc", "bin", "codex.exe");
+  assert.equal(await findClient("codex", env, join(home, "istemciler")), bundled);
   const inPath = put("yol", "codex.exe");
   assert.equal(await findClient("codex", env), inPath);
   const npm = put("AppData", "Roaming", "npm", "node_modules", "@openai", "codex", "node_modules", "@openai", "codex-win32-x64", "vendor", "x86_64-pc-windows-msvc", "bin", "codex.exe");
@@ -47,7 +50,7 @@ test("Resmî istemci editör eklentisinde, resmî kurulumda, npm klasöründe ve
 
 test("Eksik kurulum, imzasız dosya ve yapılmamış giriş ayrı bildirilir, imzasız dosya çalıştırılmaz", async (context) => {
   const { put, env } = await computer(context);
-  assert.equal((await createCliAdapter("claude", env).connect("claude")).setup, "missing");
+  assert.equal((await createCliAdapter("claude", env, { findClient: async () => null }).connect("claude")).setup, "missing");
   put("yol", "claude.exe");
   const calls = [];
   const unsigned = await createCliAdapter("claude", env, { runClient: async () => { calls.push(1); } }).connect("claude");

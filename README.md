@@ -4,10 +4,11 @@ AI Office, Windows bilgisayarında çalışan Türkçe bir dijital ofistir. Kull
 
 ## Hızlı başlangıç
 
-1. [Node.js 26.15.1](https://nodejs.org/en/download/archive/v26.15.1) Windows x64 kurulumunu yap.
-2. Projeyi indir ve klasördeki `kur.cmd` dosyasına çift tıkla.
-3. `npm.cmd run start:demo` ile hesap bağlamadan dene.
-4. VS Code’da resmî Claude Code veya ChatGPT eklentisine **kendi hesabınla** gir, AI Office’te **Kullanım ve hesap** ekranından teyit et.
+1. **Code > Download ZIP** ile projeyi indir ve ZIP dosyasını bir klasöre çıkar.
+2. `kur.cmd` dosyasına çift tıkla. Gerekenleri indirir, masaüstüne kısayol ekler, resmî giriş sayfalarını ve paneli açar.
+3. Açılan sayfada **kendi** Claude veya ChatGPT hesabınla giriş yap, panelde **Kullanım ve hesap** ekranından teyit et.
+
+Hesap bağlamadan denemek için kurulumdan sonra `demo.cmd` dosyasını aç.
 
 Bir abonelik yeterlidir. Parola veya anahtar AI Office’e girilmez, verilerin kendi bilgisayarında kalır. [Ayrıntılı kurulum](docs/14_Kendi_Hesabinla_Kurulum.md)
 
@@ -21,7 +22,7 @@ Hedef, kullanıcının var olan Claude ve ChatGPT abonelikleriyle **0 TL ek yaz�
 
 ## Windows kurulumu
 
-Çoğu kullanıcı için [hızlı başlangıç](#hızlı-başlangıç) yeterlidir. Bu bölüm elle kurulumu ve geliştirmeyi anlatır.
+Çoğu kullanıcı için [hızlı başlangıç](#hızlı-başlangıç) yeterlidir. Bu bölüm elle kurulumu ve geliştirmeyi anlatır, bilgisayarda kurulu bir Node.js ister.
 
 ### Elle kurulum
 

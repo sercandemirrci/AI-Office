@@ -82,11 +82,12 @@ function SetupHelp({ provider, state, other, onSwitch, busy }: { provider: Provi
     <div className="setup">
       <h3>{state === "missing" ? "Bu bilgisayarda kurulu değil" : "Hesabına giriş yapılmamış"}</h3>
       <ol>
-        {state === "missing" && <li>VS Code’da {client.publisher} yayıncısının <a href={client.url} target="_blank" rel="noreferrer">{client.extension} eklentisini</a> kur.</li>}
-        <li>VS Code’da eklentiyi aç ve kendi {client.account} aboneliğinle giriş yap. API anahtarı kullanma.</li>
+        <li>AI Office klasöründeki <strong>hesap-bagla.cmd</strong> dosyasına çift tıkla. {state === "missing" ? "Resmî uygulamayı kurar ve giriş sayfasını açar." : "Resmî giriş sayfasını açar."}</li>
+        <li>Tarayıcıda kendi {client.account} aboneliğinle giriş yap. API anahtarı kullanma.</li>
         <li>Buraya dön ve <strong>Durumu yeniden oku</strong> düğmesine bas.</li>
       </ol>
-      <p className="hint">Parolan AI Office’e girilmez ve AI Office onu görmez. Bu hizmeti kullanmayacaksan bütün ajanlar {providerLabels[other]} ile çalışabilir. Seçimi sonra Ajanlar ekranından değiştirebilirsin.</p>
+      <p className="hint">İstersen bunun yerine VS Code’da {client.publisher} yayıncısının <a href={client.url} target="_blank" rel="noreferrer">{client.extension} eklentisini</a> kurup orada giriş yapabilirsin. Parolan AI Office’e girilmez.</p>
+      <p className="hint">Bu hizmeti kullanmayacaksan bütün ajanlar {providerLabels[other]} ile çalışabilir. Seçimi sonra Ajanlar ekranından değiştirebilirsin.</p>
       <Button disabled={busy} onClick={onSwitch}>Yalnızca {providerLabels[other]} kullan</Button>
     </div>
   );

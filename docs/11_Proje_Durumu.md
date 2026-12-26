@@ -431,6 +431,15 @@ Projeyi indiren kişinin kendi hesabıyla çalışması için eksikler tamamland
 - Proje henüz başka bir bilgisayarda veya başka bir kişinin hesabıyla denenmedi. Lisans seçilmedi.
 - Tür kontrolü, derleme, 198 birim testi ve 39 tarayıcı testi geçti.
 
+## 26 Aralık 2026 · Tek tıkla kurulum
+
+İndiren kişinin elle yaptığı adımlar `kur.cmd` içine alındı (K-086). Geriye hesap girişi ve ücret teyidi kaldı.
+
+- Node.js’in, VS Code’un ve istemcilerin bulunmadığı bir ortam canlandırıldı. Kurulum 48 saniye sürdü ve demo, indirilen Node.js ile açıldı.
+- Claude Code `2.1.358` ve Codex `0.180.0` resmî npm paketlerinden 44 saniyede kuruldu, imzaları doğrulandı ve uygulama ikisini de tanıdı. Codex’in seçenekleri VS Code eklentisindeki sürümle aynı çıktı.
+- `hesap-bagla.cmd` girişi sonradan yapar, `demo.cmd` demoyu açar. Panelin yardım metinleri bunlara yönlendirir.
+- Tür kontrolü, derleme, 198 birim testi ve 39 tarayıcı testi geçti. Gerçek modele istek gönderilmedi.
+- Denenmeyenler: resmî giriş sayfasının bu betikten açılıp tamamlanması ve başka bir bilgisayarda kurulum.
 ## Açık engeller
 
 | Engel | Etki ve çözüm koşulu |

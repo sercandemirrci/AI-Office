@@ -13,7 +13,10 @@ import { runClient } from "./process.ts";
 import { parseClaudeResult, parseCodexEvents } from "./results.ts";
 import { createLineReader, findClaudeRisk, findCodexRisk, readLimitEvent, toMilliseconds } from "./risk.ts";
 
-const defaults = { findClient, hasOfficialSignature, readClaudeStatus, readClaudeUsage, readCodexStatus, runClient };
+const defaults = {
+  findClient: (provider: Provider, env: NodeJS.ProcessEnv) => findClient(provider, env),
+  hasOfficialSignature, readClaudeStatus, readClaudeUsage, readCodexStatus, runClient,
+};
 export type CliDependencies = typeof defaults;
 
 const text = (value: unknown) => (typeof value === "string" ? value : null);

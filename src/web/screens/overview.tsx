@@ -23,7 +23,7 @@ function FirstSteps() {
       <h2>Kendi hesabınla başla</h2>
       <p>Ajanlar, bu bilgisayardaki resmî Claude Code ve Codex uygulamalarını senin aboneliğinle kullanır. Biri yeterlidir.</p>
       <ol>
-        <li>Claude Code veya Codex’i kur, kendi hesabınla giriş yap.</li>
+        <li>AI Office klasöründeki <strong>hesap-bagla.cmd</strong> ile Claude veya ChatGPT hesabına giriş yap.</li>
         <li><strong>Kullanım ve hesap</strong> ekranında planını gör ve ek ücretli kullanımın kapalı olduğunu teyit et.</li>
         <li>Buradan ilk görevini ver.</li>
       </ol>

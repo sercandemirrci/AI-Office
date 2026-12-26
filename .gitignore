@@ -21,6 +21,7 @@ auth.json
 *.pfx
 
 /.ai-office/
+/.araclar/
 /data/
 /artifacts/
 /backups/

@@ -4,43 +4,48 @@ AI Office senin bilgisayarında çalışır ve ajanlar senin Claude veya ChatGPT
 
 ## Gerekenler
 
-| Gereken | Not |
-| --- | --- |
-| Windows 11 x64 | Başka işletim sistemi desteklenmez. |
-| Node.js 26.15.1 | [Resmî sayfadan](https://nodejs.org/en/download/archive/v26.15.1) Windows x64 kurulumu (.msi). Başka sürüm kabul edilmez. |
-| Chromium tabanlı tarayıcı | Panel Brave ile sınandı. Edge ve Chrome’da denenmedi. |
-| Claude Code veya Codex | Biri yeterlidir. Claude Code’u kapsayan bir Claude aboneliği ya da Codex’i kapsayan bir ChatGPT planı gerekir. Demo için gerekmez. |
+- Windows 11 x64 ve internet bağlantısı. Yönetici yetkisi gerekmez.
+- Chromium tabanlı bir tarayıcı. Panel Brave ile sınandı, Edge ve Chrome’da denenmedi.
+- Claude Code’u kapsayan bir Claude aboneliği veya Codex’i kapsayan bir ChatGPT planı. Biri yeterlidir. Demo için gerekmez.
+
+Node.js, Git veya VS Code’u önceden kurman gerekmez.
 
 ## 1. Kur
 
-1. Projeyi indir. GitHub’da **Code > Download ZIP** seç ve ZIP dosyasını kalıcı bir klasöre çıkar. Git kullanıyorsan depoyu klonla.
-2. Klasördeki `kur.cmd` dosyasına çift tıkla. Paketleri indirir, paneli derler ve istersen masaüstüne kısayol ekler. Bir şey eksikse ne yapacağını söyler.
+1. GitHub’da **Code > Download ZIP** seç. ZIP dosyasını kalıcı bir klasöre **çıkar**, ZIP’in içinden çalıştırma.
+2. Klasördeki `kur.cmd` dosyasına çift tıkla. Windows uyarı gösterirse **Ek bilgi > Yine de çalıştır** seç.
 
-Windows, internetten inen dosya için uyarı gösterebilir. Dosyanın içeriğini Not Defteri ile inceleyebilir veya [elle kurulumu](../README.md#elle-kurulum) kullanabilirsin.
+`kur.cmd` sırayla şunları yapar:
 
-## 2. Önce demoyu dene
+| Adım | Ne olur? |
+| --- | --- |
+| Node.js | Uygun sürüm yoksa resmî sayfadan indirilir, özeti doğrulanır ve yalnızca bu klasörde kullanılır. |
+| Paketler ve panel | İndirilir ve derlenir. |
+| Kısayol | Masaüstüne **AI Office** kısayolu eklenir. |
+| Hesaplar | Claude Code veya Codex yoksa kurmak için sorar. Giriş yapılmamışsa resmî giriş sayfasını açar. Kullanmayacağın hizmete **H** de. |
+| Panel | Tarayıcıda açılır. |
 
-Proje klasöründe PowerShell açıp `npm.cmd run start:demo` çalıştır ve yazan bağlantıyı aç. Demo hesap istemez, kota harcamaz ve ayrı veri kullanır.
+## 2. Hesabını teyit et
 
-## 3. Hesabını bağla
+1. Claude ayarlarında kullanım kredilerinin, ChatGPT ayarlarında Codex için otomatik kredi yüklemesinin kapalı olduğunu kontrol et.
+2. Panelde **Kullanım ve hesap** ekranına gir, **Hesabı teyit et** düğmesine bas, planını kontrol et ve kaç istek gönderilebileceğini seç.
+3. **Genel bakış** ekranından ilk görevini ver.
 
-Giriş her zaman resmî uygulamada yapılır. AI Office parola istemez, giriş bilgilerini okumaz ve kopyalamaz.
-
-| Hizmet | Kurulum | Giriş |
-| --- | --- | --- |
-| Claude Code | VS Code’da Anthropic’in [Claude Code eklentisi](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code) | Eklentide kendi Claude aboneliğinle |
-| Codex | VS Code’da OpenAI’ın [ChatGPT eklentisi](https://marketplace.visualstudio.com/items?itemName=openai.chatgpt) | Eklentide **Sign in with ChatGPT** ile |
-
-Eklentiler Cursor’da da bulunur. Resmî komut satırı kurulumları da aranır: Claude Code’un kendi kurulumu, npm’in genel klasörü ve PATH. Gerçek kullanım yalnızca VS Code eklentileriyle denendi. İmzası Anthropic’e veya OpenAI’a ait olmayan dosya çalıştırılmaz.
-
-Sonra AI Office’i masaüstü kısayoluyla veya `npm.cmd start` ile aç.
-
-1. **Kullanım ve hesap** ekranına gir. Eksik kurulum veya giriş varsa ekran adımları gösterir.
-2. Claude ayarlarında kullanım kredilerinin, ChatGPT ayarlarında Codex için otomatik kredi yüklemesinin kapalı olduğunu kontrol et.
-3. **Hesabı teyit et** düğmesine bas, planını kontrol et ve kaç istek gönderilebileceğini seç. Teyit bir saat geçerlidir.
-4. **Genel bakış** ekranından ilk görevini ver.
+Teyit bir saat geçerlidir. Ek ücret oluşmasını önlediği için otomatik verilmez.
 
 **Yalnızca bir aboneliğin varsa** diğer hizmetin bölümündeki **Yalnızca … kullan** düğmesi bütün ajanları sendeki hizmete geçirir. Hizmet kurulu ama kullanmak istemiyorsan aynı seçim **Ajanlar > Tümünü geçir** menüsündedir.
+
+## Klasördeki dosyalar
+
+| Dosya | Görevi |
+| --- | --- |
+| `kur.cmd` | Kurar veya günceller. Yeniden çalıştırmak verilerini silmez. |
+| `hesap-bagla.cmd` | Hesap girişini sonradan yapar. |
+| `demo.cmd` | Hesap istemeyen, kota harcamayan demoyu ayrı veriyle açar. |
+
+Giriş her zaman resmî uygulamada yapılır. AI Office parola istemez, giriş bilgilerini okumaz ve kopyalamaz. VS Code veya Cursor’daki resmî [Claude Code](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code) ve [ChatGPT](https://marketplace.visualstudio.com/items?itemName=openai.chatgpt) eklentilerinde giriş yaptıysan onlar kullanılır, yeniden kurulum gerekmez. İmzası Anthropic’e veya OpenAI’a ait olmayan dosya çalıştırılmaz.
+
+Blender isteğe bağlıdır ve kurulumda gelmez. 3D model yaptırmak istersen [ayrıca kur](../tools/office3d/README.md#gereken-program).
 
 ## Verilerin nerede?
 
@@ -48,16 +53,15 @@ Görevler, projeler ve yedekler proje klasöründeki `.ai-office` klasöründe k
 
 `.ai-office` klasörünü kimseyle paylaşma. Projeyi birine vereceksen klasörü kopyalamak yerine depo bağlantısını ver.
 
-## Güncelleme
+## Güncelleme ve taşıma
 
-AI Office’i kapat. Git kullanıyorsan `git pull`, ZIP kullanıyorsan yeni sürümü ayrı klasöre çıkarıp eski `.ai-office` klasörünü içine kopyala. Ardından `kur.cmd` dosyasını yeniden çalıştır.
+AI Office’i kapat. Git kullanıyorsan `git pull` çalıştır. ZIP kullanıyorsan yeni sürümü ayrı klasöre çıkar ve eski `.ai-office` klasörünü içine kopyala. Ardından `kur.cmd` dosyasını çalıştır. Görevlerin ve ajan ayarların `.ai-office` ile taşınır.
 
 ## Sorun giderme
 
 | Belirti | Çözüm |
 | --- | --- |
-| Bu bilgisayarda kurulu değil | Eklentiyi kur, sonra **Durumu yeniden oku**. |
-| Hesabına giriş yapılmamış | VS Code’da eklentiyi açıp giriş yap, sonra **Durumu yeniden oku**. |
+| Bu bilgisayarda kurulu değil veya hesabına giriş yapılmamış | `hesap-bagla.cmd` dosyasını çalıştır, sonra **Durumu yeniden oku**. |
 | Ortamda izin verilmeyen değişken var | API anahtarı veya özel adres tanımlı. Ücretli kullanıma yol açabileceği için o değişken kaldırılmadan çalışmaz. |
 | Codex hesabında kredi bulunmadığı doğrulanamadı | Hesapta kredi varsa limit dolunca kendiliğinden harcanabilir. AI Office bu durumda Codex’i çalıştırmaz. |
 | Oturum açık değil | AI Office penceresinde Enter tuşuna bas. |
