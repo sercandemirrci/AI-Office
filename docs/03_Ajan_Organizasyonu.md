@@ -1,6 +1,6 @@
 # 03 Ajan organizasyonu
 
-Dört departmandaki 20 kayıt kurulumda oluşturulur. Varsayılan sağlayıcı rolün tercihidir. Sağlayıcı değişikliği kullanıcının seçimiyle yapılır, yeni görevlerde uygulanır ve izinleri genişletmez. Her deneme ajan talimatı, sağlayıcı, model ve izin profilinin sürümünü kaydeder.
+Dört departmandaki 20 kayıt kurulumda oluşturulur. Yeni gerçek kurulumda ekibe uzman kataloğundan **3D Teknik Sanatçı** da eklenir (Tasarım, Codex, Blender aracı hazır, dosya yetkisi yok). Demo ve var olan kurulumlar değişmez. Varsayılan sağlayıcı rolün tercihidir. Sağlayıcı değişikliği kullanıcının seçimiyle yapılır, yeni görevlerde uygulanır ve izinleri genişletmez. Her deneme ajan talimatı, sağlayıcı, model ve izin profilinin sürümünü kaydeder.
 
 ## Ortak çalışma kuralları
 
@@ -48,7 +48,7 @@ Her ajan kartında önerilen sağlayıcı ve nedeni yazar. **Ajanlar → Tümün
 
 ### Hangi ajan hangi aracı kullanır?
 
-Her aracın “ne zaman kullanılır” ölçütü vardır. Genel Müdür planlarken işi uygun aracı olan uzmana verir, uzman da aracı bu ölçüte göre seçer. Araç gerekmiyorsa kullanılmaz. Eşleme `src/server/mcp/presets.ts` dosyasındadır ve ajan sayfasından değiştirilir. *İtalik* roller uzman kataloğundandır, ekibe katılınca aracını alır.
+Her aracın “ne zaman kullanılır” ölçütü vardır. Genel Müdür planlarken işi uygun aracı olan uzmana verir, uzman da aracı bu ölçüte göre seçer. Araç gerekmiyorsa kullanılmaz. Eşleme `src/server/mcp/presets.ts` dosyasındadır ve ajan sayfasından değiştirilir. *İtalik* roller uzman kataloğundandır, ekibe katılınca aracını alır. 3D Teknik Sanatçı yeni gerçek kurulumda hazırdır. Hesapla bağlanan hizmetlerin araçları, hizmet bağlandığında tablodaki ajanlara her kullanımda soracak biçimde verilir.
 
 | Araç | Bağlantı | Ajanlar |
 | --- | --- | --- |

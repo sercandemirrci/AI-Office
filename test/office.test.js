@@ -4,7 +4,7 @@ import test from "node:test";
 import { createOffice } from "../src/server/office/agents.ts";
 import { departments, roles } from "../src/server/office/catalog.ts";
 import { playbooks, specialists } from "../src/server/office/playbooks.ts";
-import { openDatabase, schemaVersion } from "../src/server/office/database.ts";
+import { openDatabase, schemaVersion, starterSpecialist } from "../src/server/office/database.ts";
 import { createRuns } from "../src/server/office/runs.ts";
 import { seedLegacyAgent, createTestEngine, openTemp, tempFile, until } from "./helpers.js";
 
@@ -36,6 +36,32 @@ test("Kurulan 20 rol ve dört departman belgedeki tabloyla aynıdır", (context)
   );
   for (const agent of office.listAgents()) assert.equal(agent.instruction, playbooks[agent.id].instruction, agent.id);
   assert.deepEqual(office.listDepartments().map((item) => item.name), ["Yönetim", "Yazılım", "Tasarım", "Pazarlama"]);
+});
+
+test("Yeni gerçek kurulum 3D Teknik Sanatçı ile gelir, var olan veri ve demo değişmez", (context) => {
+  const file = tempFile(context);
+  let db = openDatabase(file, "gercek");
+  const office = createOffice(db);
+  const agent = office.listAgents().at(-1);
+  const standard = specialists.find((item) => item.name === starterSpecialist.name);
+  assert.equal(office.listAgents().length, 21);
+  assert.deepEqual([agent.id, agent.name, agent.departmentId, agent.provider, agent.status], [starterSpecialist.id, standard.name, "tasarim", "codex", "active"]);
+  assert.deepEqual([agent.instruction, agent.expertise, agent.permissions], [standard.instruction, standard.expertise, []]);
+  assert.deepEqual(db.prepare("SELECT connection_id AS id, tool, mode FROM agent_tools WHERE agent_id = ?").all(agent.id).map((row) => ({ ...row })),
+    [{ id: "blender", tool: "render_scene", mode: "otomatik" }]);
+  // Yeniden açılışta arşivlenen uzman geri gelmez veya ikinci kez eklenmez.
+  office.setAgentStatus(agent.id, "archived");
+  db.close();
+  db = openDatabase(file, "gercek");
+  assert.deepEqual([createOffice(db).listAgents().length, createOffice(db).getAgent(agent.id).status], [21, "archived"]);
+  db.close();
+  // Eski sürümle kurulmuş veritabanı güncellenince ekip aynı kalır.
+  const old = tempFile(context);
+  openDatabase(old, "gercek", schemaVersion - 1).close();
+  db = openDatabase(old, "gercek");
+  assert.equal(createOffice(db).listAgents().length, 20);
+  db.close();
+  assert.equal(createOffice(openTemp(context)).listAgents().length, 20);
 });
 
 test("Düzenleme yeni sürüm oluşturur, sağlayıcı değişimi izinleri korur", (context) => {

@@ -440,6 +440,13 @@ Projeyi indiren kişinin kendi hesabıyla çalışması için eksikler tamamland
 - `hesap-bagla.cmd` girişi sonradan yapar, `demo.cmd` demoyu açar. Panelin yardım metinleri bunlara yönlendirir.
 - Tür kontrolü, derleme, 198 birim testi ve 39 tarayıcı testi geçti. Gerçek modele istek gönderilmedi.
 - Denenmeyenler: resmî giriş sayfasının bu betikten açılıp tamamlanması ve başka bir bilgisayarda kurulum.
+## 26 Aralık 2026 · Ajan ayarlarının depoya aktarılması
+
+- Kullanılan veritabanının geçici kopyası temiz kurulumla karşılaştırıldı. 20 rolün talimatı, sağlayıcısı, modeli, eforu ve yetkisi aynıydı. Fark, eklenen 3D Teknik Sanatçı ve beş ajandaki Canva araçlarıydı.
+- 3D Teknik Sanatçı, Blender aracıyla birlikte yeni gerçek kurulumlara eklendi. Var olan veritabanları ve demo değişmez. Canva araçları hesap bağlanınca aynı beş ajana verilir.
+- Veritabanı, görevler ve Canva hesap izni depoya konmadı. Panelde bundan sonra yapılan değişiklikler de kendiliğinden depoya geçmez.
+- Birim testlerinin 199’u ve tarayıcı testlerinin 39’u geçti. Gerçek model isteği gönderilmedi.
+
 ## Açık engeller
 
 | Engel | Etki ve çözüm koşulu |

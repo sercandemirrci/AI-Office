@@ -33,3 +33,5 @@ auth.json
 *.sqlite-*
 *.sqlite3
 *.sqlite3-*
+# Windows kısayolu bilgisayardaki klasör yolunu içerir.
+*.lnk

@@ -492,7 +492,7 @@ export interface Specialist extends Playbook {
 
 const specialist = (name: string, departmentId: string, provider: Specialist["provider"], summary: string, playbook: Playbook): Specialist => ({ name, departmentId, provider, summary, ...playbook });
 
-// Kurulumda gelmeyen, kullanıcının Ajanlar ekranından ekibe katabildiği roller.
+// Kullanıcının Ajanlar ekranından ekibe katabildiği roller. Yeni gerçek kurulumda yalnızca 3D Teknik Sanatçı hazır gelir.
 export const specialists: Specialist[] = [
   specialist("Ürün Yöneticisi", "yonetim", "claude", "Kullanıcı problemini, ölçülebilir başarı göstergesini ve en küçük teslimi tanımla. Gereksinimleri etki ve emekle sırala. Kabul ölçütleri yaz.", book("Ürün keşfi ve yol haritası", {
     aim: "Ürün yöneticisisin. Özellik değil sonuç odaklı düşünür, en küçük değerli teslimi bulur ve neyin yapılmayacağını açıkça söylersin.",

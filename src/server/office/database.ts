@@ -449,17 +449,36 @@ const migrations: Migration[] = [
     for (const preset of readyPresets) {
       db.prepare("INSERT INTO mcp_connections (id, name, url, tools, status, created_at) VALUES (?, ?, ?, ?, 'active', ?) ON CONFLICT DO NOTHING")
         .run(preset.id, preset.name, preset.url, JSON.stringify(preset.tools), now);
-      for (const agent of agents) {
-        if (!preset.agents.some((item) => item === agent.id || item === agent.name)) continue;
-        for (const tool of preset.tools) {
-          db.prepare(`INSERT INTO agent_tools (agent_id, connection_id, tool, mode) SELECT ?, id, ?, ? FROM mcp_connections WHERE id = ? AND status = 'active' ON CONFLICT DO NOTHING`)
-            .run(agent.id!, tool.name, suggestedMode(preset), preset.id);
-        }
-      }
     }
+    for (const agent of agents) giveReadyTools(db, String(agent.id), String(agent.name));
     upgradePrompts(db, now);
   },
 ];
+
+function giveReadyTools(db: DatabaseSync, id: string, name: string) {
+  for (const preset of readyPresets) {
+    if (!preset.agents.some((item) => item === id || item === name)) continue;
+    for (const tool of preset.tools) {
+      db.prepare(`INSERT INTO agent_tools (agent_id, connection_id, tool, mode) SELECT ?, id, ?, ? FROM mcp_connections WHERE id = ? AND status = 'active' ON CONFLICT DO NOTHING`)
+        .run(id, tool.name, suggestedMode(preset), preset.id);
+    }
+  }
+}
+
+// Yeni gerçek kurulumda 20 role eklenen uzman. Var olan veritabanına eklenmez, böylece kullanıcının ekibi değişmez.
+export const starterSpecialist = { id: "3d-teknik-sanatci", name: "3D Teknik Sanatçı" };
+
+function addStarterSpecialist(db: DatabaseSync, now: string) {
+  const { id, name } = starterSpecialist;
+  const item = specialists.find((specialist) => specialist.name === name)!;
+  db.prepare(`INSERT INTO agents (id, position, current_version, created_at, updated_at)
+    VALUES (?, (SELECT MAX(position) + 1 FROM agents), 1, ?, ?)`).run(id, now, now);
+  db.prepare(
+    `INSERT INTO agent_versions (agent_id, version, name, department_id, expertise, instruction, provider, permissions, created_at)
+     VALUES (?, 1, ?, ?, ?, ?, ?, '[]', ?)`,
+  ).run(id, name, item.departmentId, item.expertise, item.instruction, item.provider, now);
+  giveReadyTools(db, id, name);
+}
 
 // Kullanıcının değiştirmediği eski varsayılanlar güncel uzmanlık talimatına geçer. Değiştirilen alan olduğu gibi kalır, eski sürüm geçmişte durur.
 function upgradePrompts(db: DatabaseSync, now: string) {
@@ -508,6 +527,7 @@ export function openDatabase(file: string, mode: Mode, target = migrations.lengt
       if (version > target) throw new Error("Veritabanı daha yeni bir AI Office sürümüyle oluşturulmuş.");
       const now = new Date().toISOString();
       migrations.slice(version, target).forEach((migrate) => migrate(db, now));
+      if (version === 0 && target === migrations.length && mode === "gercek") addStarterSpecialist(db, now);
       db.exec(`PRAGMA user_version = ${target}`);
       db.prepare("INSERT INTO settings (key, value) VALUES ('mode', ?) ON CONFLICT (key) DO NOTHING").run(mode);
       const stored = db.prepare("SELECT value FROM settings WHERE key = 'mode'").get()?.value;

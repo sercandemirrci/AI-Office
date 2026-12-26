@@ -249,7 +249,7 @@ test("Boştaki ofis 30 dakikada hiç model çağrısı yapmaz", async (context) 
     context.mock.timers.tick(60_000);
     await new Promise((resolve) => setImmediate(resolve));
   }
-  assert.equal(workspace.office.listAgents().filter((agent) => agent.status === "active").length, 20);
+  assert.equal(workspace.office.listAgents().filter((agent) => agent.status === "active").length, 21);
   assert.equal(state.runs.length, 0);
   // 10. ve 25. dakikalarda yalnızca resmî kota durumu okunur.
   assert.equal(state.connects - before, 2);

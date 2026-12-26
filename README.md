@@ -22,7 +22,9 @@ Hesap teyidi bir saat geçerlidir ve ek ücret oluşmasını önlediği için he
 | `hesap-bagla.cmd` | Hesap girişini sonraya bıraktıysan |
 | `demo.cmd` | Hesap bağlamadan ve kota harcamadan denemek için |
 
-**Eski kurulumdan geçiyorsan** görevlerin ve ajan ayarların bu depoda değildir. AI Office kapalıyken eski klasördeki `.ai-office` klasörünü yeni klasöre kopyala, sonra `kur.cmd` dosyasını çalıştır. Yeni kurulumda görevlerini görmeden eski klasörü silme.
+Ekip hazır gelir: 20 rol ve 3D Teknik Sanatçı, talimatları, model ayarları ve ücretsiz araçlarıyla. Canva’yı **Ajanlar > MCP bağlantıları** bölümünden kendi hesabınla bağlarsan ilgili beş ajan araçlarını kendiliğinden alır.
+
+**Eski kurulumdan geçiyorsan** görevlerin ve panelde sonradan yaptığın değişiklikler bu depoda değildir. AI Office kapalıyken eski klasördeki `.ai-office` klasörünü yeni klasöre kopyala, sonra `kur.cmd` dosyasını çalıştır. Yeni kurulumda görevlerini görmeden eski klasörü silme.
 
 3D model aracı için Blender [ayrıca kurulur](tools/office3d/README.md#gereken-program). Güncelleme ve sorun giderme için [ayrıntılı kuruluma](docs/14_Kendi_Hesabinla_Kurulum.md) bak.
 

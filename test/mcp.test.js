@@ -391,6 +391,6 @@ test("Anahtarlı hazır bağlantı ve sonradan eklenen uzman doğru araçları a
   assert.equal(added.json().auth, "anahtar");
   assert.equal((await call("GET", "/api/mcp")).body.includes("ghp_ornek"), false);
   assert.equal((await call("POST", "/api/mcp/presets/canva")).statusCode, 409);
-  const artist = (await call("POST", "/api/agents", { name: "3D Teknik Sanatçı", departmentId: "tasarim", expertise: "3D", instruction: "Kur.", provider: "codex" })).json();
+  const artist = (await call("POST", "/api/agents", { name: "Oyun Tasarımcısı", departmentId: "tasarim", expertise: "Oyun", instruction: "Kur.", provider: "codex" })).json();
   assert.deepEqual((await call("GET", "/api/mcp")).json().agents[artist.id], [{ connectionId: "blender", tool: "render_scene", mode: "otomatik" }]);
 });
