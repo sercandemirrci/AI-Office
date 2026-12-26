@@ -4,13 +4,27 @@ AI Office, Windows bilgisayarında çalışan Türkçe bir dijital ofistir. Kull
 
 ## Hızlı başlangıç
 
-1. **Code > Download ZIP** ile projeyi indir ve ZIP dosyasını bir klasöre çıkar.
-2. `kur.cmd` dosyasına çift tıkla. Gerekenleri indirir, masaüstüne kısayol ekler, resmî giriş sayfalarını ve paneli açar.
-3. Açılan sayfada **kendi** Claude veya ChatGPT hesabınla giriş yap, panelde **Kullanım ve hesap** ekranından teyit et.
+Windows 11 x64 ve internet bağlantısı yeterlidir. Node.js, Git veya VS Code’u önceden kurman gerekmez.
 
-Hesap bağlamadan denemek için kurulumdan sonra `demo.cmd` dosyasını aç.
+1. Bu sayfada **Code > Download ZIP** seç ve ZIP dosyasını kalıcı bir klasöre **çıkar**.
+2. `kur.cmd` dosyasına çift tıkla. Windows uyarı gösterirse **Ek bilgi > Yine de çalıştır** seç.
+3. Sorulduğunda **kendi** Claude veya ChatGPT hesabınla giriş yap. Biri yeterlidir, kullanmayacağın hizmete **H** de.
+4. Panel açılınca **Kullanım ve hesap** ekranında hesabını teyit et ve ilk görevini ver.
 
-Bir abonelik yeterlidir. Parola veya anahtar AI Office’e girilmez, verilerin kendi bilgisayarında kalır. [Ayrıntılı kurulum](docs/14_Kendi_Hesabinla_Kurulum.md)
+`kur.cmd` uygun Node.js yoksa indirir, paketleri kurar, paneli derler ve masaüstüne **AI Office** kısayolu ekler. Claude Code veya Codex yoksa kurmak için sorar ve resmî giriş sayfasını açar. Zaten giriş yaptıysan bu adım kendiliğinden geçilir.
+
+Hesap teyidi bir saat geçerlidir ve ek ücret oluşmasını önlediği için her kullanımda senden istenir. Parola veya anahtar AI Office’e girilmez.
+
+| Dosya | Ne zaman kullanılır? |
+| --- | --- |
+| `kur.cmd` | İlk kurulumda ve güncellemede |
+| Masaüstündeki **AI Office** | Günlük kullanımda |
+| `hesap-bagla.cmd` | Hesap girişini sonraya bıraktıysan |
+| `demo.cmd` | Hesap bağlamadan ve kota harcamadan denemek için |
+
+**Eski kurulumdan geçiyorsan** görevlerin ve ajan ayarların bu depoda değildir. AI Office kapalıyken eski klasördeki `.ai-office` klasörünü yeni klasöre kopyala, sonra `kur.cmd` dosyasını çalıştır. Yeni kurulumda görevlerini görmeden eski klasörü silme.
+
+3D model aracı için Blender [ayrıca kurulur](tools/office3d/README.md#gereken-program). Güncelleme ve sorun giderme için [ayrıntılı kuruluma](docs/14_Kendi_Hesabinla_Kurulum.md) bak.
 
 AI Office bağımsız bir projedir. Anthropic veya OpenAI ile bağlantısı yoktur.
 
