@@ -1,0 +1,50 @@
+{
+  "name": "ai-office",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@11.21.3",
+  "engines": {
+    "node": "26.15.1",
+    "npm": "11.21.3"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "node --watch src/server/main.ts --api-only",
+    "typecheck": "tsc -p tsconfig.web.json && tsc -p tsconfig.server.json --noEmit",
+    "build": "vite build && tsc -p tsconfig.server.json",
+    "start": "node dist/server/main.js",
+    "shortcut": "powershell -NoProfile -ExecutionPolicy Bypass -File tools/shortcut/create.ps1",
+    "start:demo": "node dist/server/main.js --demo",
+    "test": "node --test \"test/*.test.js\"",
+    "test:ui": "node --test --test-concurrency=3 \"test/ui/*.test.js\"",
+    "share:check": "node tools/share/check.js",
+    "provider:check": "node src/server/providers/check.ts"
+  },
+  "dependencies": {
+    "@fastify/static": "11.0.0",
+    "@fontsource-variable/bricolage-grotesque": "6.0.0",
+    "@fontsource-variable/mona-sans": "5.3.1",
+    "@fontsource-variable/newsreader": "6.0.0",
+    "@fontsource-variable/nunito": "6.0.0",
+    "@fontsource-variable/saira": "6.0.0",
+    "@react-three/fiber": "9.8.2",
+    "fastify": "5.12.10",
+    "fflate": "0.8.4",
+    "quickjs-emscripten": "0.32.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.188.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "axe-core": "4.14.1",
+    "playwright-core": "1.66.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}

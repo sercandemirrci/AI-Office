@@ -1,0 +1,83 @@
+import assert from "node:assert/strict";
+import { before, after, test } from "node:test";
+import { launch, openPanel } from "./browser.js";
+import { until } from "../helpers.js";
+
+let browser;
+before(async () => {
+  browser = await launch();
+});
+after(() => browser?.close());
+const click = (p, name) => p.getByRole("button", { name, exact: true }).click();
+
+test("Ofis ayarları, uzman profili ve ekiple konuşma", async (t) => {
+  const { go, page, workspace, errors } = await openPanel(t, browser);
+  await go("ofis");
+  await click(page, "Ofis düzeni");
+  await page.getByLabel("Hava simülasyonu").selectOption("snow");
+  await page.getByLabel("Işık", { exact: true }).selectOption("sunset");
+  await page.getByLabel("Yeni kat adı").fill("Teras");
+  await click(page, "Kat ekle");
+  await click(page, "Bitti");
+  assert.equal(await page.getByLabel("Kat", { exact: true }).inputValue(), "1");
+  await page.getByLabel("Kat", { exact: true }).selectOption("0");
+  await go("ajanlar/frontend-developer");
+  await page.getByText("Gelişim, mentorluk ve hafıza").click();
+  await page.getByLabel("İletişim tarzı").selectOption({ label: "Kısa ve doğrudan" });
+  await page.getByLabel("Kalite kontrol mentoru").selectOption("backend-developer");
+  await click(page, "Profili kaydet");
+  await until(() => workspace.db.prepare("SELECT mentor FROM coaching").get()?.mentor === "backend-developer");
+  await page.getByLabel("Öğrenilecek tercih").fill("Önce küçük ekranı tasarla.");
+  await click(page, "Onayla ve öğren");
+  await until(() => workspace.memory.list("genel").some((m) => m.agentId === "frontend-developer"));
+  await go("toplantilar");
+  await page.getByLabel("Gündem").fill("Yeni ürün");
+  for (const name of ["Frontend Developer", "Backend Developer"])
+    await page.getByRole("checkbox", { name, exact: true }).check();
+  await click(page, "Odayı oluştur");
+  await page.getByLabel("Ekibe sor").fill("Nereden başlayalım?");
+  await click(page, "Turu başlat");
+  await page.getByText(/Önerileri küçük bir denemeyle/).waitFor();
+  await page.getByLabel("Fikir veya öneri").fill("İlk çizimi hazırla.");
+  await click(page, "Panoya ekle");
+  await page.getByLabel("Kart 1 sütunu").selectOption("2");
+  await click(page, "Göreve dönüştür");
+  await page.waitForURL("**/gorevler/*");
+  assert.deepEqual(errors, []);
+});
+
+test("Stüdyoda görsel düzenleme ve sürümü araçlara kaydetme", async (t) => {
+  const { page, go, workspace, errors } = await openPanel(t, browser);
+  const task = workspace.engine.createTask({ agentId: "frontend-developer", request: "Yeni sayfa" });
+  await until(() => workspace.views.getTask("genel", task).status === "completed");
+  await go("gorevler/" + task);
+  const frame = page.frameLocator('iframe[title="Arayüz önizlemesi"]');
+  await click(page, "Tablet");
+  await click(page, "Öğe seç ve taşı");
+  const h = frame.locator("h1");
+  await h.click();
+  await click(page, "Metne uygula");
+  await until(async () => (await h.evaluate((el) => getComputedStyle(el).color)) === "rgb(20, 120, 105)");
+  await click(page, "Revizyona ekle");
+  assert.match(await page.getByLabel("Frontend Developer için revizyon").inputValue(), /h1/);
+  await page.getByText("Canlı stüdyo · sürümler ve karşılaştırma").click();
+  await click(page, "Anlık kayıt al");
+  await page.getByLabel("Taslak kaynağı").fill("<main>Fark</main>");
+  await click(page, "Kaydı geri al");
+  await h.waitFor();
+  await click(page, "Araçlara yeni sürüm kaydet");
+  await page.waitForURL("**/araclar");
+  await page.locator(".source-editor").waitFor();
+  assert.match(await page.locator(".source-editor").inputValue(), /#147869/);
+  await page.getByLabel("Yeni dosya yolu").fill("rapor.csv");
+  await click(page, "Dosya oluştur");
+  await page.locator(".source-editor").fill("Ay;Gelir\nOcak;23");
+  await click(page, "Veri ve belge");
+  await page.getByRole("meter").waitFor();
+  await page.getByLabel("Sürüm mesajı").fill("Veri");
+  await click(page, "Sürüm kaydet");
+  await until(() => workspace.db.prepare("SELECT count(*) n FROM studio").get().n === 2);
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  assert.deepEqual(errors, []);
+});

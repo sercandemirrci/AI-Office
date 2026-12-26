@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "module": "NodeNext",
+    "target": "ES2023",
+    "lib": ["ES2023", "ESNext.Temporal", "WebWorker"],
+    "types": ["node"],
+    "rootDir": "src/server",
+    "outDir": "dist/server",
+    "rewriteRelativeImportExtensions": true
+  },
+  "include": ["src/server"]
+}
